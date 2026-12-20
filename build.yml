@@ -16,6 +16,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Jesli pliki zostaly wrzucone luzem (bez folderow), uklada je w src/...
+      - name: Arrange files
+        run: |
+          mkdir -p src/main/java/dev/boatrace src/main/resources/assets/boatrace/lang
+          for f in AutoBoatInput BoatRaceClient BoatRaceScreen RaceManager; do
+            if [ -f "$f.java" ]; then mv "$f.java" src/main/java/dev/boatrace/; fi
+          done
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+          if [ -f en_us.json ]; then mv en_us.json src/main/resources/assets/boatrace/lang/; fi
+          find . -path ./.git -prune -o -type f -print | sort
+
       # Szuka folderu z settings.gradle (dziala i gdy projekt jest w podfolderze).
       - name: Find project folder
         id: find
